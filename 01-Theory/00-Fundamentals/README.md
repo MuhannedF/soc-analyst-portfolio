@@ -1,6 +1,6 @@
-# Notes
+# 00 - Fundamentals
 
-Fundamentals written in my own words. Planned first entries:
+General security basics in my own words. Planned first entries:
 
 - [ ] How a VPN actually works (and what it doesn't protect)
 - [ ] How Tor works, and its limits

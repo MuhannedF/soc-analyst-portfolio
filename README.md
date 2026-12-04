@@ -7,9 +7,11 @@ My personal learning portfolio as I work toward a career in cyber security
 
 | Folder | What's in it |
 |--------|--------------|
-| `notes/` | Fundamentals notes in my own words (VPNs, Tor, malware, etc.) |
-| `writeups/` | Lab and CTF write-ups (TryHackMe, Hack The Box, picoCTF) |
-| `projects/` | Small security tools and scripts I've built |
+| `01-Theory/` | Evidence for the 8 SOC theory topics (SIEM, triage, IR, ITSM, and more) |
+| `02-Projects/` | Hands-on projects, e.g. phishing email analysis and my home lab |
+| `03-Labs/` | Lab and CTF write-ups (TryHackMe, Hack The Box) |
+
+📑 **Start here:** [SOC Evidence Portfolio Breakdown](SOC-Evidence-Portfolio-Breakdown.md), the contents page listing every piece of evidence.
 
 ## Currently learning
 
