@@ -90,7 +90,7 @@ The VM was used for the [Phishing Email Analysis](../../02-Incident-Triage/2.1-P
 
 - Install **VirtualBox Guest Additions** for better screen scaling (keeping clipboard and drag-and-drop off)
 - Apply Ubuntu updates, then take a fresh **"Clean + updated"** snapshot
-- Add a second VM running a **SIEM (Wazuh)** to collect logs from this one (planned as [1.1 SIEM home lab](../../01-SIEM/))
+- Add a second VM running a **SIEM (Wazuh)** to collect logs from this one (planned as 1.1 SIEM home lab, see the [roadmap](../../SOC-Evidence-Portfolio-Breakdown.md#roadmap))
 
 ## Tools used
 

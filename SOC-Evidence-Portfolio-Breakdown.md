@@ -16,46 +16,39 @@ its number, so it can be matched straight to its folder.
 
 ---
 
-### [1. SIEM](01-SIEM/)
-| No. | Evidence | Type | Status |
-|---|---|---|---|
-| 1.1 | SIEM home-lab project | 🟩 | ⬜ |
+## Evidence
 
 ### [2. Incident Triage](02-Incident-Triage/)
 | No. | Evidence | Type | Status |
 |---|---|---|---|
 | 2.1 | [Project – Phishing Email Analysis](02-Incident-Triage/2.1-Project-Phishing-Email-Analysis/) | 🟩 | ✅ |
 
-### [3. Incident Response](03-Incident-Response/)
-_Nothing yet._
-
-### [4. ITSM (Ticketing)](04-ITSM/)
-_Nothing yet._
-
-### [5. Customer Relations](05-Customer-Relations/)
-_Nothing yet._
-
 ### [6. Networking Fundamentals](06-Networking-Fundamentals/)
 | No. | Evidence | Type | Status |
 |---|---|---|---|
 | 6.1 | [Project – Home Lab (VirtualBox)](06-Networking-Fundamentals/6.1-Project-Home-Lab-VirtualBox/) | 🟩 | ✅ |
 
-### [7. Threat Hunting and Threat Intelligence](07-Threat-Hunting-and-Intel/)
-_Nothing yet._
+---
 
-### [8. Managed Security Services](08-Managed-Security-Services/)
-_Nothing yet._
+## Roadmap
 
-### [9. Security Fundamentals](09-Security-Fundamentals/)
-_Nothing yet._
+Categories get a folder once they have their first piece of evidence.
 
-### [10. Labs and CTFs](10-Labs-and-CTFs/)
-_Nothing yet._
+| No. | Planned evidence | Category | Type | Status |
+|---|---|---|---|---|
+| 1.1 | SIEM home lab with Wazuh | 1. SIEM | 🟩 | ⬜ |
+| 5.1 | Analyst note for the phishing incident | 5. Customer Relations | 🟥 | ⬜ |
+| 8.1 | MDR vs EDR vs XDR explainer | 8. Managed Security Services | 🟧 | ⬜ |
+| 2.2 | Incident priority breakdown (P1–P4) | 2. Incident Triage | 🟥 | ⬜ |
+| – | How a VPN, Tor and malware work, in my own words | Security Fundamentals | 🟧 | ⬜ |
+| – | TryHackMe / Hack The Box write-ups | Labs and CTFs | 🟩 | ⬜ |
+
+Remaining SOC categories, to be added as evidence is built: 3. Incident Response · 4. ITSM (Ticketing) · 7. Threat Hunting and Threat Intelligence.
 
 ---
 
 ## How to add new evidence
 
-1. Put it in the right category folder, numbered next in line (e.g. `2.2-...`).
-2. Add a row above with its colour and status.
-3. Update the status as it progresses.
+1. Create the category folder if it doesn't exist yet (e.g. `01-SIEM/`), and number the item next in line (e.g. `1.1-...`).
+2. Move its row from the roadmap to the Evidence section, with its colour and status.
+3. Add it to the Projects table on the front page.
