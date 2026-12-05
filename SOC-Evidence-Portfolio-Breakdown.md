@@ -38,7 +38,7 @@ _Nothing yet._
 ### [6. Networking Fundamentals](06-Networking-Fundamentals/)
 | No. | Evidence | Type | Status |
 |---|---|---|---|
-| 6.1 | [Project – Home Lab (VirtualBox)](06-Networking-Fundamentals/6.1-Project-Home-Lab-VirtualBox/) | 🟩 | 🟨 |
+| 6.1 | [Project – Home Lab (VirtualBox)](06-Networking-Fundamentals/6.1-Project-Home-Lab-VirtualBox/) | 🟩 | ✅ |
 
 ### [7. Threat Hunting and Threat Intelligence](07-Threat-Hunting-and-Intel/)
 _Nothing yet._
