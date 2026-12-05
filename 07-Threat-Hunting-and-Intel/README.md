@@ -1,4 +1,4 @@
-# 07 - Threat Hunting and Threat Intel
+# 7. Threat Hunting and Threat Intelligence
 
 What threat intelligence is, and threat hunting methods.
 

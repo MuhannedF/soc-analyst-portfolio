@@ -1,4 +1,4 @@
-# 08 - Managed Services
+# 8. Managed Security Services
 
 MDR, EDR and XDR: what they mean and how they differ.
 
