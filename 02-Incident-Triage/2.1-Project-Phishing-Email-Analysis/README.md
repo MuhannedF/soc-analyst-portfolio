@@ -13,6 +13,14 @@
 > **Safety note:** the email was only ever viewed as plain text inside the VM. No links were clicked and nothing was downloaded.
 > Malicious addresses in this report are "defanged" (e.g. `woondsplay[.]com`) so they can't be clicked by accident.
 
+## Key findings
+
+- **Failed every authentication check.** SPF fail, DKIM fail, no DMARC record, Microsoft composite auth fail and Sender ID fail.
+- **The sender isn't who it claims to be.** The email claims a Microsoft address, but WHOIS shows the sending IP (`209.85.210.52`) belongs to **Google**, and an SPF lookup confirms that IP is **not authorised** (only 11 Microsoft ranges are).
+- **The link is known to be malicious.** All 6 links go to `woondsplay[.]com`, flagged by **9 of 93** security vendors on VirusTotal (phishing / malicious).
+- **Microsoft's own filter agreed.** It scored the email **SCL 8** (high-confidence spam) and delivered it to **Junk**.
+- **20+ red flags** across body and header, including a **1×1 tracking pixel** that reports when the email is opened, hidden filter-evasion text, and a bulk marketing platform (Klaviyo) abused to send it.
+
 ---
 
 ## Method
@@ -238,6 +246,15 @@ This email pretends to be a casino promotion ("Wildsino") to lure people onto `w
 - **Check** proxy/DNS logs for anyone who already visited `woondsplay[.]com`. If so, treat it as a possible compromise (reset credentials, check the device).
 - **Report** the abuse to Klaviyo (`abuse@klaviyo.com`, from the email's own `X-Report-Abuse` header) and to Google, owner of the sending IP (`network-abuse@google.com`, from the WHOIS record).
 - **Raise awareness:** share the example with users as a training reminder about "too good to be true" offers.
+
+---
+
+## Limitations
+
+- **One sample.** This is a single email from a public collection, not a live alert inside a company. In a real SOC I'd also search mail and proxy logs for other recipients and clicks.
+- **The website itself wasn't visited.** For safety, `woondsplay[.]com` was judged by reputation (VirusTotal) only, not by opening it in a sandbox, so what the landing page actually does (credential capture, malware, a fake casino) is unconfirmed.
+- **Reputation changes over time.** The VirusTotal result (9/93) is from a scan dated 23 November 2026. Detection counts often rise as more vendors see a site.
+- **Missing DMARC alone isn't proof.** Many legitimate domains still lack DMARC, so it's one piece of evidence, not a verdict on its own.
 
 ---
 
