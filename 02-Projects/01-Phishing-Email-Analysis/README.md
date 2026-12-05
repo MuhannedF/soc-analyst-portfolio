@@ -1,5 +1,169 @@
 # 01 - Phishing Email Analysis
 
-Week 1 project: analyse a phishing email's body (red flags) and header (SPF, DKIM, DMARC, sender IP, links).
+**Week 1 project (Empirical Training SOC+): analysing a real phishing email the way a SOC analyst would.**
 
-_No evidence added yet._
+| | |
+|---|---|
+| **Analysed** | 5 December 2026 |
+| **Email sample** | `sample-10008` from the public [phishing_pot](https://github.com/rf-peixoto/phishing_pot) collection |
+| **Environment** | Ubuntu 26.04 virtual machine in VirtualBox (sandbox, see [Home Lab](../02-Home-Lab/)) |
+| **Tools** | Firefox (raw email view), MXToolbox Email Header Analyzer, VirusTotal |
+| **Verdict** | 🔴 **Phishing (high confidence)**: fake casino promotion that leads to a known malicious website |
+
+> **Safety note:** the email was only ever viewed as plain text inside the VM. No links were clicked and nothing was downloaded.
+> Malicious addresses in this report are "defanged" (e.g. `woondsplay[.]com`) so they can't be clicked by accident.
+
+---
+
+## 1. Email overview
+
+| Field | Value |
+|---|---|
+| **Display name** | Wildsino casino rewards |
+| **From address** | `winter.scott@miketaison[.]onmicrosoft[.]com` |
+| **Reply goes to (Return-Path)** | `winter.scott@miketaison[.]onmicrosoft[.]com` |
+| **Subject** | Incredible +$300 Welcome Bonus Offer! |
+| **Date sent** | Mon, 13 Apr 2026, 13:56 (UTC-5) |
+| **Goal of the email** | Get the reader to click "Discover your luck" / "Sign up & play" and land on `woondsplay[.]com` |
+
+![From and Subject lines](screenshots/02-from-and-subject-lines.png)
+
+---
+
+## 2. Body analysis: red flag checklist
+
+| Red flag | Found? | What I found |
+|---|---|---|
+| Unfamiliar sender / misspelt domain | 🚩 Yes | A "casino" emailing from a personal-looking address at `miketaison.onmicrosoft.com` |
+| Urgent or alarming language | ➖ Mild | No threats, but pushy hype ("Does it get better than that?") |
+| Suspicious links | 🚩 Yes | Every link goes to `woondsplay[.]com`, not Wildsino. Links carry tracking codes (`bq=`, `tu=`, `mx=`) |
+| Generic greeting | 🚩 Yes | No name used, straight into the offer |
+| Spelling and grammar mistakes | ➖ No | Text is well written, which shows phishing doesn't always look sloppy |
+| Request for personal / financial info | ➖ Not directly | The "Sign up & play" button leads to a sign-up page, where details and payment would be asked for |
+| Display name ≠ email address | 🚩 Yes | "Wildsino casino rewards" vs `winter.scott@miketaison...` |
+| Inconsistent or suspicious URLs | 🚩 Yes | Brand is Wildsino, the domain is woondsplay. One link uses plain `http://` (not encrypted) |
+| Unexpected request for payment | ➖ No | Not directly, but it's a gambling sign-up, so a deposit is the end goal |
+| Too good to be true | 🚩 Yes | "**Guaranteed**", "whopping 100% bonus", "staggering $750 + 200 spins" |
+| Odd attachments | ➖ None | No attachments |
+| Lack of company branding | 🚩 Yes | Images hosted on free sites (`i.gyazo.com`, `i.imgur.com`), not a company website |
+| Unusual sender domain | 🚩 Yes | `onmicrosoft.com` is the free domain given to any Microsoft 365 trial, so it's cheap and disposable |
+| No signature / contact details | 🚩 Yes | No real company address or contact details |
+
+**Extra findings in the body:**
+
+- **The offer contradicts itself.** The subject says **$300**, but the body says **$750 + 200 free spins**.
+- **Hidden content.** Several blocks use `display:none` (invisible), including a very large block of encoded text. This padding is a common trick to **confuse spam filters**.
+- **Copied legal text.** A responsible-gambling disclaimer is included to make the email look like it comes from a real, regulated casino.
+
+![The "Discover your luck" button links to woondsplay](screenshots/03-body-discover-your-luck-link.png)
+
+![Hidden text and images hosted on Gyazo](screenshots/04-body-hidden-text-and-gyazo-images.png)
+
+---
+
+## 3. Header analysis
+
+### Authentication: SPF, DKIM and DMARC all fail
+
+| Check | Result | What it means |
+|---|---|---|
+| **SPF** | ❌ **Fail** | The domain's SPF record (`v=spf1 include:spf.protection.outlook.com -all`) only allows **Microsoft Outlook** servers to send its mail. This email came from a **Google** server (`209.85.210.52`, `mail-ot1-f52.google.com`), so it isn't authorised. |
+| **DKIM** | ❌ **Fail** | The digital signature belongs to a **different domain** (`send.workwithshadow[.]com`) and did not verify. MXToolbox: *"There must be at least one aligned DKIM-Signature."* |
+| **DMARC** | ❌ **None** | No DMARC record exists for `onmicrosoft.com`, so there's no policy to reject fakes. |
+| **Microsoft composite auth** | ❌ **Fail** | `compauth=fail reason=001` and `AuthAs: Anonymous`: Microsoft recorded the sender as unverified. |
+
+![Authentication results in the raw header](screenshots/01-raw-header-authentication-results.png)
+
+![MXToolbox delivery information](screenshots/05-mxtoolbox-delivery-information.png)
+
+![MXToolbox DMARC result](screenshots/07-mxtoolbox-dmarc.png)
+
+![MXToolbox SPF and DKIM details](screenshots/08-mxtoolbox-spf-and-dkim.png)
+
+### The route the email took (Received headers)
+
+| Hop | From → To | Note |
+|---|---|---|
+| 1 | `unknown` (10.6.254.211) | A private, internal address, so the **true origin is hidden** |
+| 2–3 | → `gmailapi.google.com` | Sent through Google's Gmail API |
+| 4–5 | `mail-ot1-f52.google.com` (209.85.210.52) → Microsoft | ❌ Flagged on a **blacklist** by MXToolbox |
+| 6–8 | Microsoft Outlook servers → inbox | Final hop also flagged |
+
+A "casino" email for a **Microsoft** address that was really sent via **Google**, from a hidden starting point. Legitimate companies send from their own mail servers.
+
+![Relay hops](screenshots/06-mxtoolbox-relay-hops.png)
+
+### Other header clues
+
+- **Sent using a bulk email platform:** headers such as `X-Kmail-...`, `CFBL-Address: fbl@kmta.shared.klaviyomail.com` and `X-Report-Abuse: abuse@klaviyo.com` show the **Klaviyo** marketing platform was abused to mass-send this email.
+- **Message-ID mismatch:** the Message-ID ends in `@mail.gmail.com`, while the sender claims to be a Microsoft (`onmicrosoft.com`) address.
+- **Replies go to the scammer:** the Return-Path is the same throwaway address.
+
+![Klaviyo headers and From/Subject](screenshots/09-mxtoolbox-klaviyo-and-from-headers.png)
+
+### Tracking pixel
+
+At the very end of the email is an **invisible 1×1-pixel image**:
+
+```
+<img src="http://woondsplay[.]com/track/index.php?..." width="1" height="1">
+```
+
+Just **opening** the email (with images on) loads this image from the scammer's server, telling them **the address is real and active** and **when** it was read, with no click needed.
+
+![Tracking pixel at the end of the email](screenshots/10-tracking-pixel.png)
+
+---
+
+## 4. Link analysis: VirusTotal
+
+All links point to **`woondsplay[.]com`** (IP `97.107.140.250`).
+
+| Result | Detail |
+|---|---|
+| **Detections** | 🔴 **9 / 93** security vendors |
+| **Phishing** | alphaMountain.ai, Fortinet |
+| **Malicious** | Bkav, CRDF, Lionic, Rising, Seclookup, SOCRadar, Webroot |
+| **Suspicious** | ESET |
+| **Community score** | -1, with 30+ community comments |
+
+Even a minority of detections from established vendors such as Fortinet and Webroot is enough to treat the domain as malicious. The remaining vendors are "undetected", which is **not** the same as safe.
+
+![VirusTotal results for woondsplay](screenshots/11-virustotal-woondsplay.png)
+
+---
+
+## 5. Indicators of compromise (IOCs)
+
+| Type | Indicator |
+|---|---|
+| Sender address | `winter.scott@miketaison[.]onmicrosoft[.]com` |
+| Sending domain | `miketaison[.]onmicrosoft[.]com` |
+| DKIM signing domain | `send.workwithshadow[.]com` |
+| Malicious domain | `woondsplay[.]com` |
+| Malicious URL paths | `woondsplay[.]com/rd/index.php`, `woondsplay[.]com/track/index.php` |
+| Website IP | `97.107.140.250` |
+| Sending server IP | `209.85.210.52` (Google, abused) |
+| Subject line | `Incredible +$300 Welcome Bonus Offer!` |
+
+---
+
+## 6. Conclusion
+
+**Verdict: Phishing, high confidence.**
+
+This email pretends to be a casino promotion ("Wildsino") to lure people onto `woondsplay[.]com`, a site flagged as **phishing / malicious by 9 security vendors**. The main evidence:
+
+1. **Fake identity:** the display name doesn't match the sender address, which is a free, disposable `onmicrosoft.com` domain.
+2. **Failed every authentication check:** SPF fail, DKIM fail, no DMARC, Microsoft composite auth fail.
+3. **Hidden and abused infrastructure:** an unknown origin, sent through the Gmail API and the Klaviyo bulk email platform, with blacklisted hops.
+4. **Deceptive content:** a too-good-to-be-true offer that contradicts itself ($300 vs $750), hidden filter-evasion text, borrowed images and copied legal text.
+5. **Tracking:** a 1×1 tracking pixel reports back as soon as the email is opened.
+
+### What a SOC analyst would do next
+
+- **Block** the sender address/domain and `woondsplay[.]com` at the email gateway and web proxy.
+- **Search** mail logs for other users who received the same subject or sender, and **remove** those emails from inboxes.
+- **Check** proxy/DNS logs for anyone who already visited `woondsplay[.]com`. If so, treat it as a possible compromise (reset credentials, check the device).
+- **Report** the abuse to Klaviyo (`abuse@klaviyo.com`, from the email's own `X-Report-Abuse` header).
+- **Raise awareness:** share the example with users as a training reminder about "too good to be true" offers.

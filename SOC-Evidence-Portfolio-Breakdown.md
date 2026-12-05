@@ -23,7 +23,7 @@ with its number and folder, so it's quick to find, for me or an employer.
 
 | No. | Project | What the evidence shows | Status |
 |-----|---------|-------------------------|--------|
-| 02.01 | [Phishing Email Analysis](02-Projects/01-Phishing-Email-Analysis/) | Spotting red flags and checking email headers | ⬜ |
+| 02.01 | [Phishing Email Analysis](02-Projects/01-Phishing-Email-Analysis/) | Full analysis of a real phishing email: body red flags, SPF/DKIM/DMARC, relay hops, VirusTotal, IOCs | ✅ |
 | 02.02 | [Home Lab](02-Projects/02-Home-Lab/) | Building a safe VM sandbox in VirtualBox | 🟨 |
 
 ## 03 - Labs
