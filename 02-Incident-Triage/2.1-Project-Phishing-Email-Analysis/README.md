@@ -9,6 +9,7 @@
 | **Environment** | Ubuntu 26.04 virtual machine in VirtualBox (sandbox, see [6.1 Home Lab](../../06-Networking-Fundamentals/6.1-Project-Home-Lab-VirtualBox/)) |
 | **Tools** | See [Tools used](#7-tools-used) |
 | **Verdict** | 🔴 **Phishing (high confidence)**: fake casino promotion that leads to a known malicious website |
+| **MITRE ATT&CK** | 10 techniques across 5 tactics, see the [ATT&CK mapping](MITRE-ATTACK-Mapping.md) |
 
 > **Safety note:** the email was only ever viewed as plain text inside the VM. No links were clicked and nothing was downloaded.
 > Malicious addresses in this report are "defanged" (e.g. `woondsplay[.]com`) so they can't be clicked by accident.
@@ -246,6 +247,10 @@ This email pretends to be a casino promotion ("Wildsino") to lure people onto `w
 - **Check** proxy/DNS logs for anyone who already visited `woondsplay[.]com`. If so, treat it as a possible compromise (reset credentials, check the device).
 - **Report** the abuse to Klaviyo (`abuse@klaviyo.com`, from the email's own `X-Report-Abuse` header) and to Google, owner of the sending IP (`network-abuse@google.com`, from the WHOIS record).
 - **Raise awareness:** share the example with users as a training reminder about "too good to be true" offers.
+
+### MITRE ATT&CK mapping
+
+Every finding above is mapped to MITRE ATT&CK in a separate page, with a Navigator heatmap and kill chain view: **[MITRE ATT&CK mapping →](MITRE-ATTACK-Mapping.md)**. Main techniques: **T1566.002 Spearphishing Link**, **T1204.001 Malicious Link**, **T1684.001 Impersonation** and **T1585.002 Email Accounts**. The kill chain was broken at **Delivery**.
 
 ---
 

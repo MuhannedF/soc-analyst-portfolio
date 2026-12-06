@@ -1,0 +1,206 @@
+{
+  "name": "2.1 Phishing Email (Wildsino casino lure)",
+  "versions": {
+    "layer": "4.5",
+    "navigator": "5.1.0"
+  },
+  "domain": "enterprise-attack",
+  "description": "MITRE ATT&CK mapping of the phishing email analysed in project 2.1 (phishing_pot sample-10008). Score 2 = confirmed by evidence, 1 = likely.",
+  "filters": {
+    "platforms": [
+      "Windows",
+      "Linux",
+      "macOS",
+      "Office Suite",
+      "Identity Provider",
+      "SaaS",
+      "PRE"
+    ]
+  },
+  "sorting": 3,
+  "layout": {
+    "layout": "side",
+    "aggregateFunction": "max",
+    "showID": true,
+    "showName": true,
+    "showAggregateScores": false,
+    "countUnscored": false,
+    "expandedSubtechniques": "annotated"
+  },
+  "hideDisabled": false,
+  "techniques": [
+    {
+      "techniqueID": "T1589",
+      "tactic": "reconnaissance",
+      "score": 2,
+      "color": "#66bb6a",
+      "comment": "Parent of T1589.002",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1589.002",
+      "tactic": "reconnaissance",
+      "score": 2,
+      "color": "#66bb6a",
+      "comment": "1x1 tracking pixel confirms the email address is live",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1585",
+      "tactic": "resource-development",
+      "score": 2,
+      "color": "#66bb6a",
+      "comment": "Parent of T1585.002",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1585.002",
+      "tactic": "resource-development",
+      "score": 2,
+      "color": "#66bb6a",
+      "comment": "Disposable onmicrosoft.com trial account, relayed via Gmail",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1583",
+      "tactic": "resource-development",
+      "score": 2,
+      "color": "#66bb6a",
+      "comment": "Parent of T1583.001 / T1583.006",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1583.006",
+      "tactic": "resource-development",
+      "score": 2,
+      "color": "#66bb6a",
+      "comment": "Klaviyo bulk mail platform; Gyazo/Imgur image hosting",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1583.001",
+      "tactic": "resource-development",
+      "score": 1,
+      "color": "#ffd54f",
+      "comment": "woondsplay[.]com landing domain; workwithshadow[.]com DKIM domain (registration not checked)",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1608",
+      "tactic": "resource-development",
+      "score": 1,
+      "color": "#ffd54f",
+      "comment": "Parent of T1608.005",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1608.005",
+      "tactic": "resource-development",
+      "score": 1,
+      "color": "#ffd54f",
+      "comment": "Landing page woondsplay[.]com/rd/index.php, VirusTotal 9/93 (not visited)",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1566",
+      "tactic": "initial-access",
+      "score": 2,
+      "color": "#66bb6a",
+      "comment": "Parent of T1566.002",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1566.002",
+      "tactic": "initial-access",
+      "score": 2,
+      "color": "#66bb6a",
+      "comment": "Email built around 'Discover your luck' / 'Sign up & play' links",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1204",
+      "tactic": "execution",
+      "score": 1,
+      "color": "#ffd54f",
+      "comment": "Parent of T1204.001",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1204.001",
+      "tactic": "execution",
+      "score": 1,
+      "color": "#ffd54f",
+      "comment": "Relies on the user clicking; attempted, no click happened",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1684",
+      "tactic": "stealth",
+      "score": 2,
+      "color": "#66bb6a",
+      "comment": "Parent of T1684.001",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1684.001",
+      "tactic": "stealth",
+      "score": 2,
+      "color": "#66bb6a",
+      "comment": "Fake 'Wildsino casino rewards' brand + copied gambling disclaimer",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1027",
+      "tactic": "stealth",
+      "score": 2,
+      "color": "#66bb6a",
+      "comment": "Hidden display:none padding text to confuse spam filters",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1036",
+      "tactic": "stealth",
+      "score": 1,
+      "color": "#ffd54f",
+      "comment": "Sent through trusted services (Microsoft, Google, Klaviyo) to borrow their reputation",
+      "enabled": true
+    }
+  ],
+  "gradient": {
+    "colors": [
+      "#ffffff",
+      "#ffd54f",
+      "#66bb6a"
+    ],
+    "minValue": 0,
+    "maxValue": 2
+  },
+  "legendItems": [
+    {
+      "label": "Confirmed by evidence",
+      "color": "#66bb6a"
+    },
+    {
+      "label": "Likely (inferred)",
+      "color": "#ffd54f"
+    }
+  ],
+  "metadata": [
+    {
+      "name": "Source",
+      "value": "02-Incident-Triage/2.1-Project-Phishing-Email-Analysis"
+    }
+  ],
+  "showTacticRowBackground": false,
+  "tacticRowBackground": "#dddddd",
+  "selectTechniquesAcrossTactics": true,
+  "selectSubtechniquesWithParent": false,
+  "selectVisibleTechniques": false
+}

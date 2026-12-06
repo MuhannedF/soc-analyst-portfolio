@@ -22,6 +22,7 @@ its number, so it can be matched straight to its folder.
 | No. | Evidence | Type | Status |
 |---|---|---|---|
 | 2.1 | [Project – Phishing Email Analysis](02-Incident-Triage/2.1-Project-Phishing-Email-Analysis/) | 🟩 | ✅ |
+| 2.1a | [Report – MITRE ATT&CK Mapping of the phishing email](02-Incident-Triage/2.1-Project-Phishing-Email-Analysis/MITRE-ATTACK-Mapping.md) | 🟧 | ✅ |
 
 ### [6. Networking Fundamentals](06-Networking-Fundamentals/)
 | No. | Evidence | Type | Status |

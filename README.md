@@ -8,7 +8,7 @@ Hands-on evidence of the skills a Security Operations Centre (SOC) analyst uses,
 
 | No. | Project | Skill | Highlights |
 |---|---|---|---|
-| 2.1 | 🟩 [Phishing Email Analysis](02-Incident-Triage/2.1-Project-Phishing-Email-Analysis/) | Incident Triage | Real phishing email taken apart: failed SPF / DKIM / DMARC, sending IP traced to Google, link flagged by 9/93 vendors, Microsoft SCL 8, hidden tracking pixel, IOCs and next steps |
+| 2.1 | 🟩 [Phishing Email Analysis](02-Incident-Triage/2.1-Project-Phishing-Email-Analysis/) | Incident Triage | Real phishing email taken apart: failed SPF / DKIM / DMARC, sending IP traced to Google, link flagged by 9/93 vendors, Microsoft SCL 8, hidden tracking pixel, IOCs and next steps, plus a [MITRE ATT&CK mapping](02-Incident-Triage/2.1-Project-Phishing-Email-Analysis/MITRE-ATTACK-Mapping.md) (10 techniques, heatmap) |
 | 6.1 | 🟩 [Home Lab (VirtualBox)](06-Networking-Fundamentals/6.1-Project-Home-Lab-VirtualBox/) | Networking Fundamentals | Ubuntu sandbox VM with clipboard and drag-and-drop disabled, NAT networking, SHA256-verified installers and a clean snapshot |
 
 ## Coming next
