@@ -23,6 +23,12 @@ its number, so it can be matched straight to its folder.
 |---|---|---|---|
 | 2.1 | [Project – Phishing Email Analysis](02-Incident-Triage/2.1-Project-Phishing-Email-Analysis/) | 🟩 | ✅ |
 | 2.1a | [Report – MITRE ATT&CK Mapping of the phishing email](02-Incident-Triage/2.1-Project-Phishing-Email-Analysis/MITRE-ATTACK-Mapping.md) | 🟧 | ✅ |
+| 2.2 | [Guide – Incident Priority (P1–P4)](02-Incident-Triage/2.2-Guide-Incident-Priority-P1-P4/) | 🟥 | ✅ |
+
+### [5. Customer Relations](05-Customer-Relations/)
+| No. | Evidence | Type | Status |
+|---|---|---|---|
+| 5.1 | [Analyst Note – Phishing Incident](05-Customer-Relations/5.1-Analyst-Note-Phishing-Incident/) | 🟥 | ✅ |
 
 ### [6. Networking Fundamentals](06-Networking-Fundamentals/)
 | No. | Evidence | Type | Status |
@@ -38,9 +44,8 @@ Categories get a folder once they have their first piece of evidence.
 | No. | Planned evidence | Category | Type | Status |
 |---|---|---|---|---|
 | 1.1 | SIEM home lab with Wazuh | 1. SIEM | 🟩 | ⬜ |
-| 5.1 | Analyst note for the phishing incident | 5. Customer Relations | 🟥 | ⬜ |
+| 3.1 | Incident Response SOP (based on the NIST guide) | 3. Incident Response | 🟥 | ⬜ |
 | 8.1 | MDR vs EDR vs XDR explainer | 8. Managed Security Services | 🟧 | ⬜ |
-| 2.2 | Incident priority breakdown (P1–P4) | 2. Incident Triage | 🟥 | ⬜ |
 | – | How a VPN, Tor and malware work, in my own words | Security Fundamentals | 🟧 | ⬜ |
 | – | TryHackMe / Hack The Box write-ups | Labs and CTFs | 🟩 | ⬜ |
 
