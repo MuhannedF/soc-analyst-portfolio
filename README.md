@@ -10,13 +10,14 @@ Hands-on evidence of the skills a Security Operations Centre (SOC) analyst uses,
 |---|---|---|---|
 | 2.1 | 🟩 [Phishing Email Analysis](02-Incident-Triage/2.1-Project-Phishing-Email-Analysis/) | Incident Triage | Real phishing email taken apart: failed SPF / DKIM / DMARC, sending IP traced to Google, link flagged by 9/93 vendors, Microsoft SCL 8, hidden tracking pixel, IOCs and next steps, plus a [MITRE ATT&CK mapping](02-Incident-Triage/2.1-Project-Phishing-Email-Analysis/MITRE-ATTACK-Mapping.md) (10 techniques, heatmap) |
 | 2.2 | 🟥 [Incident Priority Guide (P1–P4)](02-Incident-Triage/2.2-Guide-Incident-Priority-P1-P4/) | Incident Triage | How a SOC rates alerts: Priority = Impact + Urgency, a priority matrix, P1–P4 examples, example SLA targets, and when to raise or lower a rating |
+| 3.1 | 🟥 [Incident Response SOP](03-Incident-Response/3.1-SOP-Incident-Response/) | Incident Response | Step-by-step SOP for the six stages (Preparation, Identification, Containment, Eradication, Recovery, Lessons Learned) with checklists, roles, a mapping to NIST SP 800-61, a worked phishing example and an incident record template |
 | 5.1 | 🟥 [Analyst Note – Phishing Incident](05-Customer-Relations/5.1-Analyst-Note-Phishing-Incident/) | Customer Relations | The phishing investigation rewritten as a customer-facing ticket note: summary, source and target info, P4 rating with reasoning, recommended actions and IOCs |
 | 6.1 | 🟩 [Home Lab (VirtualBox)](06-Networking-Fundamentals/6.1-Project-Home-Lab-VirtualBox/) | Networking Fundamentals | Ubuntu sandbox VM with clipboard and drag-and-drop disabled, NAT networking, SHA256-verified installers and a clean snapshot |
 
 ## Coming next
 
 - **1. SIEM:** SIEM home lab with Wazuh, collecting logs from the sandbox VM
-- **3. Incident Response:** an incident response SOP based on the NIST guide
+- **6. Networking Fundamentals:** analysing malware network traffic with Wireshark, plus a Windows Event ID cheat sheet
 - **8. Managed Security Services:** MDR vs EDR vs XDR explainer
 
 Categories are numbered to match the 8 SOC skill areas (SIEM, incident triage, incident response, ITSM, customer relations, networking, threat hunting and intel, managed security services). A category appears here once it has its first piece of evidence.

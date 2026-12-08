@@ -25,6 +25,11 @@ its number, so it can be matched straight to its folder.
 | 2.1a | [Report – MITRE ATT&CK Mapping of the phishing email](02-Incident-Triage/2.1-Project-Phishing-Email-Analysis/MITRE-ATTACK-Mapping.md) | 🟧 | ✅ |
 | 2.2 | [Guide – Incident Priority (P1–P4)](02-Incident-Triage/2.2-Guide-Incident-Priority-P1-P4/) | 🟥 | ✅ |
 
+### [3. Incident Response](03-Incident-Response/)
+| No. | Evidence | Type | Status |
+|---|---|---|---|
+| 3.1 | [SOP – Incident Response (PICERL)](03-Incident-Response/3.1-SOP-Incident-Response/) | 🟥 | ✅ |
+
 ### [5. Customer Relations](05-Customer-Relations/)
 | No. | Evidence | Type | Status |
 |---|---|---|---|
@@ -43,13 +48,14 @@ Categories get a folder once they have their first piece of evidence.
 
 | No. | Planned evidence | Category | Type | Status |
 |---|---|---|---|---|
+| 6.2 | Malware traffic analysis with Wireshark | 6. Networking Fundamentals | 🟩 | ⬜ |
+| – | Windows Event ID cheat sheet | 1. SIEM | 🟥 | ⬜ |
 | 1.1 | SIEM home lab with Wazuh | 1. SIEM | 🟩 | ⬜ |
-| 3.1 | Incident Response SOP (based on the NIST guide) | 3. Incident Response | 🟥 | ⬜ |
 | 8.1 | MDR vs EDR vs XDR explainer | 8. Managed Security Services | 🟧 | ⬜ |
 | – | How a VPN, Tor and malware work, in my own words | Security Fundamentals | 🟧 | ⬜ |
 | – | TryHackMe / Hack The Box write-ups | Labs and CTFs | 🟩 | ⬜ |
 
-Remaining SOC categories, to be added as evidence is built: 3. Incident Response · 4. ITSM (Ticketing) · 7. Threat Hunting and Threat Intelligence.
+Remaining SOC categories, to be added as evidence is built: 4. ITSM (Ticketing) · 7. Threat Hunting and Threat Intelligence.
 
 ---
 
