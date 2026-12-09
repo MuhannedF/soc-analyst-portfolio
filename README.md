@@ -1,6 +1,6 @@
 # SOC Analyst Evidence Portfolio
 
-Hands-on evidence of the skills a Security Operations Centre (SOC) analyst uses, built while studying the SOC+ programme with Empirical Training. Each project is organised under the SOC skill it proves.
+Hands-on evidence of the skills a Security Operations Centre (SOC) analyst uses, built through structured SOC analyst training and self-study. Each project is organised under the SOC skill it proves.
 
 📑 **Contents page:** [SOC Evidence Portfolio Breakdown](SOC-Evidence-Portfolio-Breakdown.md)
 
@@ -25,4 +25,4 @@ Categories are numbered to match the 8 SOC skill areas (SIEM, incident triage, i
 
 ## About
 
-Studying the SOC+ programme with Empirical Training (Cyber Hub) and working toward CompTIA Security+. This portfolio grows with every project.
+Aspiring SOC analyst building hands-on evidence in incident triage, incident response, threat intelligence and SIEM, and working toward CompTIA Security+. This portfolio grows with every project.

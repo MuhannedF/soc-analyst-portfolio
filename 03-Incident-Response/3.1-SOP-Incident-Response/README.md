@@ -6,7 +6,7 @@
 |---|---|
 | **Type** | 🟥 SOP / user guide |
 | **Written** | 8 December 2026 |
-| **Based on** | Empirical Training, Cyber Foundations 4.2 (the incident response process), with the phases lined up against NIST SP 800-61 |
+| **Based on** | SOC analyst training (the incident response process), with the phases lined up against NIST SP 800-61 |
 | **Works with** | [2.2 Incident Priority Guide (P1–P4)](../../02-Incident-Triage/2.2-Guide-Incident-Priority-P1-P4/) for rating the incident · [5.1 Analyst Note](../../05-Customer-Relations/5.1-Analyst-Note-Phishing-Incident/) for writing to the customer |
 
 ---

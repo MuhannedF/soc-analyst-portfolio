@@ -6,7 +6,7 @@
 |---|---|
 | **Type** | 🟥 Template / example analyst note |
 | **Written** | 7 December 2026 |
-| **Based on** | Empirical Training, Cyber Foundations 4.3 (analyst note structure) |
+| **Based on** | SOC analyst training (analyst note structure) |
 | **Priority set with** | [2.2 Incident Priority Guide (P1–P4)](../../02-Incident-Triage/2.2-Guide-Incident-Priority-P1-P4/) |
 
 > **Scenario:** the email is a real sample from the public [phishing_pot](https://github.com/rf-peixoto/phishing_pot) collection. The customer, ticket number and SOC team below are **simulated** so the note can be written the way it would be in a real managed SOC. The recipient address in the public sample is anonymised.

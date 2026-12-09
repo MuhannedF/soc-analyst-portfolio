@@ -73,7 +73,7 @@ So a Dev Mode emulator **can't** be used to inject a mod menu into an online gam
 - **Locks attract lock-pickers.** When there's no legal way to run your own code, people will break the system to do it, and in doing so they take on real security risks.
 
 ### What the Xbox teaches
-- **Least privilege in action.** Dev Mode apps get *only* what they need: a sandbox, limited resources, no kernel and no online services. (Least privilege was in my Cyber Foundations 1.2 notes.)
+- **Least privilege in action.** Dev Mode apps get *only* what they need: a sandbox, limited resources, no kernel and no online services. (Least privilege is one of the core security principles.)
 - **Separate the risky from the valuable.** Keeping Dev Mode away from retail games and Live protects online play from cheats.
 - **Identity and accountability.** Every Dev Mode console is tied to a registered account, so abuse can be traced and switched off. Compare the Rockstar breach in [Part 1](1-Rockstar-2022-Breach.md), where an attacker hid behind someone else's identity.
 

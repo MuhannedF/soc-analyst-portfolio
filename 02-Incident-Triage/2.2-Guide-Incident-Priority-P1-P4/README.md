@@ -6,7 +6,7 @@
 |---|---|
 | **Type** | 🟥 User guide |
 | **Written** | 7 December 2026 |
-| **Based on** | Empirical Training, Cyber Foundations 4.3 (incident handling and triage) |
+| **Based on** | SOC analyst training (incident handling and triage) |
 | **Used in** | [5.1 Analyst Note – Phishing Incident](../../05-Customer-Relations/5.1-Analyst-Note-Phishing-Incident/), where the email is rated using this guide |
 
 ---

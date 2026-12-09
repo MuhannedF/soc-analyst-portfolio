@@ -16,7 +16,7 @@
 - **Hardened for malware handling:** the shared clipboard and drag-and-drop are **off**, so nothing can be copied between the VM and my real PC, and audio is disabled.
 - **One-click recovery:** a **"Clean install" snapshot** lets me roll the VM back to a fresh state after any analysis.
 - **Verified downloads:** both installers were checked against their official **SHA256** fingerprints before use.
-- **Already used for real work:** the Week 1 phishing analysis was done entirely inside this VM.
+- **Already used for real work:** the phishing email analysis (2.1) was done entirely inside this VM.
 
 ---
 

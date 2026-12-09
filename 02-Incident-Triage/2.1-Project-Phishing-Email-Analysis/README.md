@@ -1,6 +1,6 @@
 # 2.1 Project – Phishing Email Analysis
 
-**Week 1 project (Empirical Training SOC+): analysing a real phishing email the way a SOC analyst would.**
+**Analysing a real phishing email the way a SOC analyst would.**
 
 | | |
 |---|---|
