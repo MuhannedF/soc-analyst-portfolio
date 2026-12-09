@@ -13,6 +13,7 @@ Hands-on evidence of the skills a Security Operations Centre (SOC) analyst uses,
 | 3.1 | 🟥 [Incident Response SOP](03-Incident-Response/3.1-SOP-Incident-Response/) | Incident Response | Step-by-step SOP for the six stages (Preparation, Identification, Containment, Eradication, Recovery, Lessons Learned) with checklists, roles, a mapping to NIST SP 800-61, a worked phishing example and an incident record template |
 | 5.1 | 🟥 [Analyst Note – Phishing Incident](05-Customer-Relations/5.1-Analyst-Note-Phishing-Incident/) | Customer Relations | The phishing investigation rewritten as a customer-facing ticket note: summary, source and target info, P4 rating with reasoning, recommended actions and IOCs |
 | 6.1 | 🟩 [Home Lab (VirtualBox)](06-Networking-Fundamentals/6.1-Project-Home-Lab-VirtualBox/) | Networking Fundamentals | Ubuntu sandbox VM with clipboard and drag-and-drop disabled, NAT networking, SHA256-verified installers and a clean snapshot |
+| 7.1 | 🟧 [Game & Console Security Report](07-Threat-Intelligence/7.1-Report-Game-Console-Security/) | Threat Intelligence | The 2022 Rockstar GTA VI breach analysed like a SOC incident (timeline, kill chain, ATT&CK, detections), a PS5 jailbreak explained as four broken security boundaries, a threat model and static code review of ps5upload, and a comparison with Xbox Developer Mode |
 
 ## Coming next
 

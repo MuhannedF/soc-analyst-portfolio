@@ -40,6 +40,11 @@ its number, so it can be matched straight to its folder.
 |---|---|---|---|
 | 6.1 | [Project – Home Lab (VirtualBox)](06-Networking-Fundamentals/6.1-Project-Home-Lab-VirtualBox/) | 🟩 | ✅ |
 
+### [7. Threat Hunting and Threat Intelligence](07-Threat-Intelligence/)
+| No. | Evidence | Type | Status |
+|---|---|---|---|
+| 7.1 | [Report – Game & Console Security (Rockstar breach, PS5 jailbreaks, Xbox Dev Mode)](07-Threat-Intelligence/7.1-Report-Game-Console-Security/) | 🟧 | ✅ |
+
 ---
 
 ## Roadmap
@@ -55,7 +60,7 @@ Categories get a folder once they have their first piece of evidence.
 | – | How a VPN, Tor and malware work, in my own words | Security Fundamentals | 🟧 | ⬜ |
 | – | TryHackMe / Hack The Box write-ups | Labs and CTFs | 🟩 | ⬜ |
 
-Remaining SOC categories, to be added as evidence is built: 4. ITSM (Ticketing) · 7. Threat Hunting and Threat Intelligence.
+Remaining SOC categories, to be added as evidence is built: 4. ITSM (Ticketing).
 
 ---
 
