@@ -39,6 +39,7 @@ its number, so it can be matched straight to its folder.
 | No. | Evidence | Type | Status |
 |---|---|---|---|
 | 6.1 | [Project – Home Lab (VirtualBox)](06-Networking-Fundamentals/6.1-Project-Home-Lab-VirtualBox/) | 🟩 | ✅ |
+| 6.2 | [Project – Malware Traffic Analysis with Wireshark](06-Networking-Fundamentals/6.2-Project-Wireshark-Malware-Traffic/) | 🟩 | ✅ |
 
 ### [7. Threat Hunting and Threat Intelligence](07-Threat-Intelligence/)
 | No. | Evidence | Type | Status |
@@ -53,7 +54,6 @@ Categories get a folder once they have their first piece of evidence.
 
 | No. | Planned evidence | Category | Type | Status |
 |---|---|---|---|---|
-| 6.2 | Malware traffic analysis with Wireshark | 6. Networking Fundamentals | 🟩 | ⬜ |
 | – | Windows Event ID cheat sheet | 1. SIEM | 🟥 | ⬜ |
 | 1.1 | SIEM home lab with Wazuh | 1. SIEM | 🟩 | ⬜ |
 | 8.1 | MDR vs EDR vs XDR explainer | 8. Managed Security Services | 🟧 | ⬜ |
